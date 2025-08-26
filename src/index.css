@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .animate-gradient {
+    background: linear-gradient(
+      120deg,
+      #073642,
+      #054a52,
+      #0d6b86,
+      #2a9fd6,
+      #6be1ff
+    );
+    background-size: 300% 300%;
+    animation: shift 10s linear infinite;
+  }
+
+  @keyframes shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .bubble {
+    @apply absolute rounded-full blur-xl opacity-90 mix-blend-screen;
+    filter: saturate(120%);
+    animation: floaty 8s ease-in-out infinite;
+  }
+
+  @keyframes floaty {
+    0% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-24px) scale(1.05);
+    }
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .bubble::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 30% 30%, var(--c1), transparent 40%),
+      radial-gradient(circle at 70% 70%, var(--c2), transparent 40%);
+  }
+
+  .bg-noise {
+    background-image: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.02) 0.5px,
+        transparent 0.5px
+      ),
+      linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0.5px, transparent 0.5px);
+    background-size: 3px 3px;
+    mix-blend-mode: overlay;
+  }
+
+  /* Variants */
+  .bubble[data-variant="v1"] {
+    --c1: rgba(255, 120, 180, 0.12);
+    --c2: rgba(255, 200, 120, 0.12);
+    animation-duration: 11s;
+  }
+  .bubble[data-variant="v2"] {
+    --c1: rgba(120, 180, 255, 0.14);
+    --c2: rgba(120, 255, 200, 0.12);
+    animation-duration: 9s;
+  }
+  .bubble[data-variant="v3"] {
+    --c1: rgba(160, 120, 255, 0.12);
+    --c2: rgba(120, 90, 255, 0.12);
+    animation-duration: 12s;
+  }
+  .bubble[data-variant="v4"] {
+    --c1: rgba(180, 255, 150, 0.12);
+    --c2: rgba(90, 200, 255, 0.12);
+    animation-duration: 10s;
+  }
+  .bubble[data-variant="v5"] {
+    --c1: rgba(255, 255, 150, 0.11);
+    --c2: rgba(255, 150, 200, 0.11);
+    animation-duration: 13s;
+  }
+}
